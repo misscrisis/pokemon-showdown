@@ -597,9 +597,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'Shed Tail',
 		],
 		restricted: [
-			'Comatose', 'Contrary', 'Emergency Exit', 'Fur Coat', 'Good as Gold', 'Gorilla Tactics', 'Hadron Engine', 'Huge Power', 'Ice Scales', 'Illusion', 'Imposter',
+			'Comatose', 'Contrary', 'Fur Coat', 'Good as Gold', 'Gorilla Tactics', 'Hadron Engine', 'Huge Power', 'Ice Scales', 'Illusion', 'Imposter',
 			'Innards Out', 'Magic Bounce', 'Orichalcum Pulse', 'Parental Bond', 'Poison Heal', 'Pure Power', 'Quick Draw', 'Simple', 'Speed Boost', 'Stakeout', 'Stench',
-			'Tinted Lens', 'Toxic Debris', 'Triage', 'Unburden', 'Water Bubble', 'Wimp Out', 'Wonder Guard',
+			'Tinted Lens', 'Toxic Debris', 'Triage', 'Unburden', 'Water Bubble', 'Wonder Guard',
 		],
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
@@ -682,19 +682,20 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		],
 	},
 	{
-		name: "[Gen 9] Resetmons Random Battle",
-		desc: 'A metagame where there are only thirty moves, consisting entirely of Fakemon!',
+		name: "[Gen 9] Touhoumons Random Battle",
+		desc: `Play with Pokemon inspired by the Touhou series!`,
 		threads: [
-			`&bullet; <a href="https://www.smogon.com/forums/threads/3778771/">Smogon Thread</a>`,
-			`&bullet; <a href="https://docs.google.com/spreadsheets/d/10QQL1a65rxz5JyQLEfSc5wzRaU7qCgB10s1iFKZDJp8/edit?gid=117595844#gid=117595844">Info Sheet</a>`,
+			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/">Info Sheet</a>`,
+			`&bullet; <a href="https://cottonee-calc.vercel.app/?gen=12">Damage Calculator</a>`,
 			`&bullet; <a href="https://github.com/Pet-Mods/pmotm-sprites">Want to see the sprites?</a>`,
 		],
-		mod: 'gen9resetmons',
-		team: 'randomReset',
-		ruleset: ['[Gen 9] Random Battle', 'Data Preview', 'Terastal Clause'],
+		mod: 'gen9touhoumons',
+		team: 'randomTouhou',
+		ruleset: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview'],
 		onBegin() {
-			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Resetmons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads3778771/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
-			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/10QQL1a65rxz5JyQLEfSc5wzRaU7qCgB10s1iFKZDJp8/edit?gid=117595844#gid=117595844" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
+			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Touhoumons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads/3773598/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
+			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
 		},
 	},
 	{
@@ -1359,26 +1360,77 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		},
 	},
 	{
-		name: "[Gen 9] Resetmons",
-		desc: 'A metagame where there are only thirty moves, consisting entirely of Fakemon!',
+		name: "[Gen 9] Pet Mods's Halloween!",
+		desc: `Pet Mods's Halloween Advent Calendar! Play with entirely new Pokemon, moves, abilities, and more.`,
+		mod: 'gen9halloween',
+		searchShow: false,
+		ruleset: ['Standard', 'Evasion Abilities Clause', 'Sleep Moves Clause', '!Sleep Clause Mod', 'Terastal Clause', 'Data Preview', 'Rubba Dub Sub Rule'],
+		banlist: ['All Pokemon'],
+		unbanlist: ['Petmod'],
+		onChangeSet(set) {
+			const original = this.dex.species.get(set.species);
+			const item = this.dex.toID(set.item);
+			const forme = item === 'princeshat' && original.baseSpecies === 'Swirlix' ? 'Swirlix-Hatted' :
+				item === 'goldenflower' && original.baseSpecies === 'Spritzee' ? 'Spritzee-Blossom' :
+				item === 'royalrazor' && original.baseSpecies === 'Pirouetch' ? 'Pirouetch-Revealed' :
+				item === 'shapemask' && original.baseSpecies === 'Ogerpon' ? 'Ogerpon-Shape' : null;
+			if (!forme) return;
+			if (forme === 'Spritzee-Blossom') {
+				if (set.gender === 'F') return ['Only a male Spritzee can use Golden Flower.'];
+				set.gender = 'M';
+				set.moves = set.moves.filter(move => this.dex.toID(move) !== 'nastyplot')
+					.map(move => this.dex.toID(move) === 'energyball' ? 'Jaroma' : move);
+			}
+			const target = this.dex.species.get(forme);
+			const previous = original.id === target.id ? this.dex.species.get(original.baseSpecies) : original;
+			const slot = (Object.keys(previous.abilities) as (keyof typeof previous.abilities)[])
+				.find(key => this.dex.toID(previous.abilities[key]) === this.dex.toID(set.ability));
+			const legalAbility = Object.values(target.abilities)
+				.some(ability => this.dex.toID(ability) === this.dex.toID(set.ability));
+			if (!legalAbility && slot !== undefined) set.ability = target.abilities[slot] || target.abilities[0];
+			set.species = target.name;
+			if (target.requiredTeraType) set.teraType = target.requiredTeraType;
+		},
+	},
+	{
+		name: "[Gen 9] Pet Mods's Halloween! Random Battle",
+		desc: `Pet Mods's Halloween Advent Calendar! Play with entirely new Pokemon, moves, abilities, and more.`,
+		mod: 'gen9halloween',
+		team: 'randomHallo',
+		ruleset: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview', 'Rubba Dub Sub Rule'],
+	},
+	{
+		name: "[Gen 9] Touhoumons",
+		desc: `Play with Pokemon inspired by the Touhou series!`,
 		threads: [
-			`&bullet; <a href="https://www.smogon.com/forums/threads/3778771/">Smogon Thread</a>`,
-			`&bullet; <a href="https://docs.google.com/spreadsheets/d/10QQL1a65rxz5JyQLEfSc5wzRaU7qCgB10s1iFKZDJp8/edit?gid=117595844#gid=117595844">Info Sheet</a>`,
+			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/">Info Sheet</a>`,
+			`&bullet; <a href="https://cottonee-calc.vercel.app/?gen=12">Damage Calculator</a>`,
 			`&bullet; <a href="https://github.com/Pet-Mods/pmotm-sprites">Want to see the sprites?</a>`,
 		],
-		mod: 'gen9resetmons',
+		mod: 'gen9touhoumons',
 		searchShow: false,
-		ruleset: ['Standard', 'Data Preview', 'Terastal Clause'],
+		ruleset: ['Standard NatDex', 'Terastal Clause', '!Evasion Clause', 'Evasion Moves Clause', 'Data Preview', 'Z-Move Clause'],
 		banlist: ['All Pokemon'],
-		unbanlist: [
-			'Arachedge', 'Arcawing', 'Blastose', 'Caleflash', 'Charmera', 'Chlorofill', 'Corrozen', 'Dracord', 'Entophasm', 'Faefloss',
-			'Gen6Gar', 'Horspiral', 'Moleison', 'Morterror', 'Mysterical', 'Noxurchin', 'Penguini', 'Pilloflight', 'Pristycle', 'Pyrokinestone',
-			'Rottern', 'Salamenace', 'Shoreyuken', 'Slunkey', 'Tapu Waka', 'Terascatter', 'Tricotree', 'Tropisaur', 'unnamed electric possum', 'Vrooosh',
-		],
+		unbanlist: ['Petmod'],
 		onBegin() {
-			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Resetmons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads3778771/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
-			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/10QQL1a65rxz5JyQLEfSc5wzRaU7qCgB10s1iFKZDJp8/edit?gid=117595844#gid=117595844" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
+			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Touhoumons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads/3773598/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
+			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
 		},
+	},
+	{
+		name: "[Gen 9] Touhoumons Doubles",
+		desc: `Play with Pokemon inspired by the Touhou series!`,
+		threads: [
+			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/">Info Sheet</a>`,
+			`&bullet; <a href="https://cottonee-calc.vercel.app/?gen=12">Damage Calculator</a>`,
+			`&bullet; <a href="https://github.com/Pet-Mods/pmotm-sprites">Want to see the sprites?</a>`,
+		],
+		mod: 'gen9touhoumons',
+		searchShow: false,
+		gameType: 'doubles',
+		ruleset: ['[Gen 9] Touhoumons'],
 	},
 
 	// Unofficial Metagames
