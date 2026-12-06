@@ -4,13 +4,13 @@
 		mod: 'champions', 'pokebilities',
 		ruleset: ['Standard OMs', '!Obtainable Abilities', 'Ability Clause = 2', 'AAA Restricted Abilities', 'Evasion Abilities Clause', 'Evasion Items Clause', 'Sleep Moves Clause'],
 		banlist: [
-			'Basculegion', 'Clefable', 'Conkeldurr', 'Dragapult', 'Dragonite', 'Espathra', 'Excadrill', 'Gengar-Mega', 'Gholdengo', 'Hawlucha', 'Kingambit', 'Porygon-Z', 'Reuniclus', 'Sneasler', 'Venusaur', 'Weavile', 'Moody', 'Neutralizing Gas', 'Shadow Tag', 'Regenerator > 2', 'King\'s Rock', 'Quick Claw', 'Razor Fang',
+			'Basculegion', 'Clefable', 'Conkeldurr', 'Dragapult', 'Dragonite', 'Espathra', 'Excadrill', 'Gengar-Mega', 'Gholdengo', 'Hawlucha', 'Kingambit', 'Porygon-Z', 'Reuniclus', 'Sneasler', 'Venusaur', 'Weavile', 'Emergency Exit', 'Moody', 'Neutralizing Gas', 'Shadow Tag', 'Wimp Out', 'Regenerator > 2', 'King\'s Rock', 'Quick Claw', 'Razor Fang',
 			'Baton Pass', 'Last Respects', 'Shed Tail',
 		],
 		restricted: [
-			'Comatose', 'Contrary', 'Emergency Exit', 'Fur Coat', 'Good as Gold', 'Gorilla Tactics', 'Huge Power', 'Ice Scales', 'Illusion', 'Imposter',
+			'Comatose', 'Contrary', 'Fur Coat', 'Good as Gold', 'Gorilla Tactics', 'Huge Power', 'Ice Scales', 'Illusion', 'Imposter',
 			'Innards Out', 'Magic Bounce', 'Orichalcum Pulse', 'Parental Bond', 'Poison Heal', 'Pure Power', 'Quick Draw', 'Simple', 'Speed Boost', 'Spicy Spray', 'Stakeout', 'Stench',
-			'Tinted Lens', 'Toxic Debris', 'Unburden', 'Water Bubble', 'Wimp Out', 'Wonder Guard',
+			'Tinted Lens', 'Toxic Debris', 'Unburden', 'Water Bubble', 'Wonder Guard',
 		],
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
